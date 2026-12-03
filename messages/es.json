@@ -1,5 +1,7 @@
 {
   "HomePage": {
-    "title": "Hola Mundo!"
+    "title": "Hola Mundo!",
+    "empty": "No se encontraron productos.",
+    "inStock": "{count} disponibles"
   }
 }

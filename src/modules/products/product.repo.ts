@@ -1,0 +1,64 @@
+import { desc, eq, inArray, InferSelectModel, sql } from 'drizzle-orm'
+import { db } from '@/db'
+import { products, productImages } from '@/db/schema'
+
+type ProductRow = InferSelectModel<typeof products>
+type ProductImageRow = InferSelectModel<typeof productImages>
+
+interface ListProductsParams {
+  category?: string
+  limit: number
+  offset: number
+}
+
+interface ListProductsResult {
+  rows: ProductRow[]
+  total: number
+}
+
+export async function listProducts({
+  category,
+  limit,
+  offset,
+}: ListProductsParams): Promise<ListProductsResult> {
+  const where = category ? eq(products.category, category) : undefined
+
+  const [rows, [{ total }]] = await Promise.all([
+    db
+      .select()
+      .from(products)
+      .where(where)
+      .orderBy(desc(products.createdAt), desc(products.id))
+      .limit(limit)
+      .offset(offset),
+    db
+      .select({ total: sql<number>`count(*)::int` })
+      .from(products)
+      .where(where),
+  ])
+
+  return { rows, total }
+}
+
+export async function listImagesByProductIds(
+  productIds: number[]
+): Promise<Map<number, ProductImageRow[]>> {
+  if (productIds.length === 0) return new Map()
+
+  const rows = await db
+    .select()
+    .from(productImages)
+    .where(inArray(productImages.productId, productIds))
+
+  const imagesByProductId = new Map<number, ProductImageRow[]>()
+  for (const row of rows) {
+    const bucket = imagesByProductId.get(row.productId)
+    if (bucket) {
+      bucket.push(row)
+    } else {
+      imagesByProductId.set(row.productId, [row])
+    }
+  }
+
+  return imagesByProductId
+}

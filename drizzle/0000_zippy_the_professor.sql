@@ -12,7 +12,7 @@ CREATE TABLE "products" (
 	"in_stock" integer NOT NULL,
 	"rating" real,
 	"eta" integer,
-	"popular" text,
+	"popular" boolean DEFAULT false,
 	"price" numeric(10, 2) NOT NULL,
 	"discount" integer,
 	"category" text NOT NULL,

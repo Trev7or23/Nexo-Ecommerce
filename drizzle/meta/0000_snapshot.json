@@ -1,5 +1,5 @@
 {
-  "id": "ed0f0391-bc88-4320-a6db-15ce13481971",
+  "id": "39e3c8d9-f2ff-4322-a9f1-ca8b6398fcec",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -97,9 +97,10 @@
         },
         "popular": {
           "name": "popular",
-          "type": "text",
+          "type": "boolean",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": false
         },
         "price": {
           "name": "price",

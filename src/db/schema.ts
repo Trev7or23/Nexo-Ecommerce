@@ -1,4 +1,13 @@
-import { pgTable, serial, text, numeric, integer, timestamp, real } from 'drizzle-orm/pg-core'
+import {
+  pgTable,
+  serial,
+  text,
+  numeric,
+  integer,
+  timestamp,
+  real,
+  boolean,
+} from 'drizzle-orm/pg-core'
 
 export const products = pgTable('products', {
   id: serial('id').primaryKey(),
@@ -8,7 +17,7 @@ export const products = pgTable('products', {
   inStock: integer('in_stock').notNull(),
   rating: real('rating'),
   eta: integer('eta'),
-  popular: text('popular'),
+  popular: boolean('popular').default(false),
   price: numeric('price', { precision: 10, scale: 2 }).notNull(),
   discount: integer('discount'),
   category: text('category').notNull(),
