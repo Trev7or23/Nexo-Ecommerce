@@ -1,7 +1,51 @@
 {
-  "HomePage": {
-    "title": "Hola Mundo!",
+  "SiteHeader": {
+    "brand": "tu-ecommerce",
+    "languageLabel": "Selector de idioma"
+  },
+  "SiteFooter": {
+    "tagline": "Proyecto educativo",
+    "languageLabel": "Selector de idioma del pie"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma"
+  },
+  "HomeSearch": {
+    "label": "Buscar productos",
+    "placeholder": "Buscar objetos minimalistas...",
+    "clear": "Limpiar búsqueda",
+    "suggestions": "Sugerencias de búsqueda",
+    "categories": "Categorías",
+    "products": "Productos",
+    "noResults": "Sin resultados"
+  },
+  "HomeCategories": {
+    "label": "Categorías",
+    "all": "Todos"
+  },
+  "HomeCatalog": {
+    "label": "Catálogo",
     "empty": "No se encontraron productos.",
-    "inStock": "{count} disponibles"
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando...",
+    "loadError": "No se pudieron cargar los productos. Intenta de nuevo."
+  },
+  "HomeProduct": {
+    "inStock": "{count} disponibles",
+    "discount": "-{percent}%",
+    "noImage": "Imagen no disponible",
+    "loadingImage": "Cargando imagen"
+  },
+  "ProductDetail": {
+    "breadcrumbsLabel": "Migas de pan",
+    "home": "Inicio",
+    "galleryLabel": "Imágenes del producto",
+    "viewImage": "Ver imagen {index}",
+    "noImage": "Imagen no disponible",
+    "loadingImage": "Cargando imagen",
+    "discount": "-{percent}%",
+    "addToCart": "Agregar al carrito — Próximamente",
+    "checkoutDisabled": "El checkout está deshabilitado en esta vista educativa",
+    "relatedProducts": "Productos relacionados"
   }
 }

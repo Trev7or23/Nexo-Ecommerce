@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toProductDto } from './product.mapper'
+import { toProductDto } from '.'
 
 const baseRow = {
   id: 1,

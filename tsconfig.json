@@ -26,8 +26,23 @@
       "@/*": [
         "./src/*"
       ],
+      "@components/*": [
+        "./src/components/*"
+      ],
       "@app/*": [
         "./src/app/*"
+      ],
+      "@modules/*": [
+        "./src/modules/*"
+      ],
+      "@db/*": [
+        "./src/db/*"
+      ],
+      "@i18n/*": [
+        "./src/i18n/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
       ]
     },
     "types": [

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { routing } from './routing'
+import { routing } from '@i18n/routing'
 
 const messagesDir = fileURLToPath(new URL('../../messages', import.meta.url))
 

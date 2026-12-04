@@ -29,7 +29,7 @@ async function seed() {
         rating,
         eta,
         popular,
-        price: String(price),
+        price: String(price / 92.9), // INR To USD
         category,
       })) as productInsert[]
     )

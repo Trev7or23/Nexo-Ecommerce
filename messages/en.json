@@ -1,7 +1,51 @@
 {
-  "HomePage": {
-    "title": "Hello world!",
+  "SiteHeader": {
+    "brand": "tu-ecommerce",
+    "languageLabel": "Language switcher"
+  },
+  "SiteFooter": {
+    "tagline": "Educational project",
+    "languageLabel": "Footer language switcher"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "HomeSearch": {
+    "label": "Product search",
+    "placeholder": "Search minimal objects...",
+    "clear": "Clear search",
+    "suggestions": "Search suggestions",
+    "categories": "Categories",
+    "products": "Products",
+    "noResults": "No results"
+  },
+  "HomeCategories": {
+    "label": "Categories",
+    "all": "All"
+  },
+  "HomeCatalog": {
+    "label": "Catalog",
     "empty": "No products found.",
-    "inStock": "{count} in stock"
+    "loadMore": "Load more",
+    "loadingMore": "Loading...",
+    "loadError": "Could not load products. Please try again."
+  },
+  "HomeProduct": {
+    "inStock": "{count} in stock",
+    "discount": "-{percent}%",
+    "noImage": "No image available",
+    "loadingImage": "Loading image"
+  },
+  "ProductDetail": {
+    "breadcrumbsLabel": "Breadcrumbs",
+    "home": "Home",
+    "galleryLabel": "Product images",
+    "viewImage": "View image {index}",
+    "noImage": "No image available",
+    "loadingImage": "Loading image",
+    "discount": "-{percent}%",
+    "addToCart": "Add to cart — Coming soon",
+    "checkoutDisabled": "Checkout is disabled in this educational preview",
+    "relatedProducts": "Related products"
   }
 }

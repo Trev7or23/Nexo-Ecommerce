@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getProductsInputSchema } from './product.schema'
+import { getProductBySlugInputSchema, getProductsInputSchema } from '@modules/products/schemas'
 
 describe('getProductsInputSchema', () => {
   it('applies defaults for page and pageSize', () => {
@@ -27,7 +27,20 @@ describe('getProductsInputSchema', () => {
     expect(() => getProductsInputSchema.parse({ page: 1.5 })).toThrow()
   })
 
-  it('rejects pageSize above the limit', () => {
-    expect(() => getProductsInputSchema.parse({ pageSize: 21 })).toThrow()
+  it('accepts the maximum pageSize and rejects anything above it', () => {
+    expect(getProductsInputSchema.parse({ pageSize: 50 }).pageSize).toBe(50)
+    expect(() => getProductsInputSchema.parse({ pageSize: 51 })).toThrow()
+  })
+})
+
+describe('getProductBySlugInputSchema', () => {
+  it('trims the slug', () => {
+    expect(getProductBySlugInputSchema.parse({ slug: '  aurora-hoodie  ' }).slug).toBe(
+      'aurora-hoodie'
+    )
+  })
+
+  it('rejects an empty slug', () => {
+    expect(() => getProductBySlugInputSchema.parse({ slug: '   ' })).toThrow()
   })
 })

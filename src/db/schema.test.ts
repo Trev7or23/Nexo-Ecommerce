@@ -1,6 +1,6 @@
 import { getTableColumns, getTableName } from 'drizzle-orm'
 import { describe, expect, it } from 'vitest'
-import { productImages, products } from './schema'
+import { productImages, products } from '@db/schema'
 
 describe('database schema', () => {
   it('exposes the products table with its core columns', () => {

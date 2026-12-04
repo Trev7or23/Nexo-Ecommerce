@@ -1,6 +1,6 @@
 import type { InferSelectModel } from 'drizzle-orm'
 import { productImages, products } from '@/db/schema'
-import type { ProductDto, ProductImageDto } from '@/modules/products/product.dto'
+import type { ProductDto, ProductImageDto } from '@/modules/products/dtos'
 
 type ProductRow = InferSelectModel<typeof products>
 type ProductImageRow = InferSelectModel<typeof productImages>

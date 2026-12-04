@@ -6,9 +6,7 @@ dotenv.config({ path: '.env.local' })
 
 const connectionString = process.env.DATABASE_URL || undefined
 
-const client = connectionString
-  ? postgres(connectionString, { max: 1, connect_timeout: 10 })
-  : null
+const client = connectionString ? postgres(connectionString, { max: 1, connect_timeout: 10 }) : null
 
 afterAll(async () => {
   if (client) {

@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const DATABASE_URL = 'postgresql://user:password@localhost:5432/app'
-const LOCAL_DATABASE_URL = 'postgresql://user:password@localhost:5432/app_local'
 
 async function importEnv() {
   return import('./env')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { routing } from './routing'
+import { routing } from '@i18n/routing'
 
 describe('routing', () => {
   it('ships at least one locale', () => {
