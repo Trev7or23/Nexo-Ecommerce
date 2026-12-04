@@ -1,20 +1,13 @@
 import { products } from '@/db/schema'
 import data from './data.json' with { type: 'json' }
 import slugify from 'slugify'
-import postgres from 'postgres'
 import * as schema from '@/db/schema'
-import { drizzle } from 'drizzle-orm/postgres-js'
-import * as dotenv from 'dotenv'
 import { inArray, sql } from 'drizzle-orm'
-dotenv.config({ path: '.env.local' })
+import { db } from '@/db'
 
 type productInsert = typeof products.$inferInsert
 
 async function seed() {
-  const url = process.env.DATABASE_URL!
-  const client = postgres(url)
-  const db = drizzle(client, { schema })
-
   console.log(`Encontrados ${data.products.length} Productos`)
 
   // 1. Insertar/actualizar productos y recuperar TODOS los ids
@@ -46,7 +39,7 @@ async function seed() {
         category: sql`excluded.category`,
       },
     })
-    .returning({ id: schema.products.id, slug: schema.products.slug })
+    .returning({ id: schema.products.id, slug: schema.products.slug } as any)
 
   // 2. Mapa slug -> id para asociar imágenes
   const idBySlug = new Map(inserted.map((p) => [p.slug, p.id]))
