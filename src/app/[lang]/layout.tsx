@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/shared/site-footer'
 import { SiteHeader } from '@/components/shared/site-header'
 
 import * as rootParams from 'next/root-params'
+import { NavigationStoreProvider } from '@/providers/navigation-store-provider'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,7 +29,8 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <SiteHeader />
-          {children}
+          <NavigationStoreProvider>{children}</NavigationStoreProvider>
+
           <SiteFooter />
         </NextIntlClientProvider>
       </body>
