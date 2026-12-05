@@ -63,57 +63,56 @@ function ProductImage({ src, alt }: { src: string; alt: string }) {
   )
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
-  const locale = useLocale()
-  const t = useTranslations('HomeProduct')
-  const discountedPrice = getDiscountedPrice(product.price, product.discount)
+const Content = ({ product }: ProductCardProps) => {
   const image = product.images[0]?.url
-
+  const locale = useLocale()
+  const discountedPrice = getDiscountedPrice(product.price, product.discount)
+  const t = useTranslations('HomeProduct')
+  const { pending } = useLinkStatus()
+  return (
+    <>
+      <div
+        className={cn(
+          'relative aspect-[4/3] w-full overflow-hidden border-b border-outline bg-surface',
+          pending && 'transition-opacity duration-200 opacity-50 pointer-events-none'
+        )}
+      >
+        {image ? (
+          <ProductImage src={image} alt={product.name} />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-on-surface-muted">
+            <ImageOff aria-hidden="true" className="size-6" />
+            <span className="sr-only">{t('noImage')}</span>
+          </div>
+        )}
+        {product.discount != null && product.discount > 0 && (
+          <span
+            role="status"
+            className="absolute top-sm right-sm z-20 rounded-sm bg-discount px-sm py-xs text-label-sm text-on-discount tabular-nums"
+          >
+            {t('discount', { percent: product.discount })}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-xs p-md">
+        <h3 className="text-title-md text-on-surface">{product.name}</h3>
+        <div className="flex items-baseline gap-sm">
+          <span className="text-label-md text-on-surface tabular-nums">
+            {formatPrice(discountedPrice ?? product.price, locale)}
+          </span>
+          {discountedPrice != null && (
+            <span className="text-body-sm text-on-surface-muted line-through tabular-nums">
+              {formatPrice(product.price, locale)}
+            </span>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}
+export function ProductCard({ product, className }: ProductCardProps) {
   const isNavigating = useNavigationStore((e) => e.isNavigating)
 
-  const Content = () => {
-    const { pending } = useLinkStatus()
-    return (
-      <>
-        <div
-          className={cn(
-            'relative aspect-[4/3] w-full overflow-hidden border-b border-outline bg-surface',
-            pending && 'transition-opacity duration-200 opacity-50 pointer-events-none'
-          )}
-        >
-          {image ? (
-            <ProductImage src={image} alt={product.name} />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-on-surface-muted">
-              <ImageOff aria-hidden="true" className="size-6" />
-              <span className="sr-only">{t('noImage')}</span>
-            </div>
-          )}
-          {product.discount != null && product.discount > 0 && (
-            <span
-              role="status"
-              className="absolute top-sm right-sm z-20 rounded-sm bg-discount px-sm py-xs text-label-sm text-on-discount tabular-nums"
-            >
-              {t('discount', { percent: product.discount })}
-            </span>
-          )}
-        </div>
-        <div className="flex flex-1 flex-col justify-between gap-xs p-md">
-          <h3 className="text-title-md text-on-surface">{product.name}</h3>
-          <div className="flex items-baseline gap-sm">
-            <span className="text-label-md text-on-surface tabular-nums">
-              {formatPrice(discountedPrice ?? product.price, locale)}
-            </span>
-            {discountedPrice != null && (
-              <span className="text-body-sm text-on-surface-muted line-through tabular-nums">
-                {formatPrice(product.price, locale)}
-              </span>
-            )}
-          </div>
-        </div>
-      </>
-    )
-  }
   const classes = cn(
     'flex h-full flex-col overflow-hidden rounded-md border border-outline bg-surface-container transition-colors duration-state-change ease-state-change hover:border-outline-hover hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
     className
@@ -128,7 +127,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       }}
     >
       <LinkStatusSync />
-      <Content />
+      <Content product={product} />
     </Link>
   )
 }
