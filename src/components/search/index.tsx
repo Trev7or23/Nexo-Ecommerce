@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowRight, Search, X } from 'lucide-react'
 import {
@@ -13,26 +13,55 @@ import type { ProductDto } from '@/modules/products/dtos'
 import { useComboboxKeyboard } from '@/hooks/search/use-combobox-keyboard'
 import { useSuggestions } from '@/hooks/search/use-suggestions'
 import { useRouter } from '@/i18n/navigation'
-import SearchOverlay from '@components/home/search/search-overlay'
-import SuggestionsList, { optionId } from '@components/home/search/suggestions-list'
+import SearchOverlay from '@components/search/search-overlay'
+import SuggestionsList, { optionId } from '@components/search/suggestions-list'
 
-export default function HomeSearch() {
-  const t = useTranslations('HomeSearch')
+interface SearchBarProps {
+  initialQuery?: string
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  autoFocus?: boolean
+}
+
+export default function SearchBar({
+  initialQuery = '',
+  open: controlledOpen,
+  onOpenChange,
+  autoFocus = false,
+}: SearchBarProps) {
+  const t = useTranslations('Search')
   const router = useRouter()
   const listId = useId()
-  const [query, setQuery] = useState('')
-  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState(initialQuery)
+  const [internalOpen, setInternalOpen] = useState(false)
   const rootRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const isControlled = controlledOpen !== undefined
+  const open = isControlled ? controlledOpen : internalOpen
+
   const hasQuery = query.trim() !== ''
   const listVisible = open && hasQuery
+  const overlayVisible = isControlled ? open : listVisible
 
   const { suggestions, isFetching, clearSuggestions, markFetching } = useSuggestions(query)
   const { activeIndex, setActiveIndex, resetActiveIndex, handleKeyDown } = useComboboxKeyboard({
     listVisible,
     optionCount: suggestions.length,
   })
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (!isControlled) setInternalOpen(next)
+      onOpenChange?.(next)
+    },
+    [isControlled, onOpenChange]
+  )
+
+  useEffect(() => {
+    if (!autoFocus) return
+    inputRef.current?.focus()
+  }, [autoFocus])
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
@@ -41,7 +70,7 @@ export default function HomeSearch() {
 
     document.addEventListener('pointerdown', handlePointerDown)
     return () => document.removeEventListener('pointerdown', handlePointerDown)
-  }, [])
+  }, [setOpen])
 
   useEffect(() => {
     if (!open) return
@@ -52,7 +81,7 @@ export default function HomeSearch() {
 
     document.addEventListener('keydown', handleEscape)
     return () => document.removeEventListener('keydown', handleEscape)
-  }, [open])
+  }, [open, setOpen])
 
   const close = () => {
     setOpen(false)
@@ -94,7 +123,7 @@ export default function HomeSearch() {
   }
 
   function handleInputFocus() {
-    if (hasQuery) setOpen(true)
+    if (hasQuery || isControlled) setOpen(true)
   }
 
   function handleInputBlur(event: React.FocusEvent<HTMLInputElement>) {
@@ -106,7 +135,8 @@ export default function HomeSearch() {
   function clearQuery() {
     setQuery('')
     clearSuggestions()
-    close()
+    if (!isControlled) close()
+    else setOpen(false)
     inputRef.current?.focus()
   }
 
@@ -114,8 +144,15 @@ export default function HomeSearch() {
 
   return (
     <>
-      {listVisible && <SearchOverlay onClose={close} />}
-      <section aria-label={t('label')} className="relative z-50 w-full md:mx-auto md:max-w-xl">
+      {overlayVisible && <SearchOverlay onClose={close} />}
+      <section
+        aria-label={t('label')}
+        className={
+          isControlled
+            ? 'relative z-50 w-full md:max-w-xl'
+            : 'relative z-50 w-full md:mx-auto md:max-w-xl'
+        }
+      >
         <form role="search" onSubmit={handleSubmit} ref={rootRef} className="relative w-full">
           <InputGroup className="h-12 w-full rounded-[6px] border-outline-hover bg-surface-container ring-1 ring-focus-ring md:h-11">
             <InputGroupAddon align="inline-start" className="pl-md">

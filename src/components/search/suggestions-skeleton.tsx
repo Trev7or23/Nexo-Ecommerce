@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 const SKELETON_ROWS = 5
 
 export default function SuggestionsSkeleton() {
-  const t = useTranslations('HomeSearch')
+  const t = useTranslations('Search')
 
   return (
     <div role="status" aria-label={t('suggestions')} aria-busy="true" className="p-sm">

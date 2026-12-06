@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import Container from '@/components/shared/ui/container'
 import LanguageSwitcher from '@components/shared/language-switcher'
+import HeaderSearch from '@components/search/header-search'
 
 export default function Header() {
   const t = useTranslations('SiteHeader')
@@ -15,7 +16,10 @@ export default function Header() {
         >
           {t('brand')}
         </Link>
-        <LanguageSwitcher label={t('languageLabel')} />
+        <div className="flex items-center gap-sm">
+          <HeaderSearch />
+          <LanguageSwitcher label={t('languageLabel')} />
+        </div>
       </Container>
     </header>
   )

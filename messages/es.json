@@ -10,14 +10,15 @@
   "LanguageSwitcher": {
     "label": "Idioma"
   },
-  "HomeSearch": {
+  "Search": {
     "label": "Buscar productos",
     "placeholder": "Buscar objetos minimalistas...",
     "clear": "Limpiar búsqueda",
     "submit": "Enviar búsqueda",
     "suggestions": "Sugerencias de búsqueda",
     "products": "Productos",
-    "noResults": "Sin resultados"
+    "noResults": "Sin resultados",
+    "open": "Abrir búsqueda"
   },
   "SearchPage": {
     "title": "Búsqueda",

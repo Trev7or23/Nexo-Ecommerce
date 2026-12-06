@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from 'cn'
 import type { ProductDto } from '@/modules/products/dtos'
 import { formatPrice } from '@utils/price'
-import SuggestionsSkeleton from '@components/home/search/suggestions-skeleton'
+import SuggestionsSkeleton from '@components/search/suggestions-skeleton'
 
 interface SuggestionsListProps {
   listId: string
@@ -33,7 +33,7 @@ export default function SuggestionsList({
   onHover,
   onSelect,
 }: SuggestionsListProps) {
-  const t = useTranslations('HomeSearch')
+  const t = useTranslations('Search')
   const locale = useLocale()
 
   return (
