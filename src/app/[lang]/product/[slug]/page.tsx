@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { getProductBySlug, getProducts } from '@modules/products/actions'
-import { ProductDetail } from '@components/product/product-detail'
+import ProductDetail from '@/components/product/detail'
 
 export const instant = false
 

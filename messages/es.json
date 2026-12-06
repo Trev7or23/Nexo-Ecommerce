@@ -1,6 +1,6 @@
 {
   "SiteHeader": {
-    "brand": "tu-ecommerce",
+    "brand": "Nexo",
     "languageLabel": "Selector de idioma"
   },
   "SiteFooter": {
@@ -14,10 +14,14 @@
     "label": "Buscar productos",
     "placeholder": "Buscar objetos minimalistas...",
     "clear": "Limpiar búsqueda",
+    "submit": "Enviar búsqueda",
     "suggestions": "Sugerencias de búsqueda",
-    "categories": "Categorías",
     "products": "Productos",
     "noResults": "Sin resultados"
+  },
+  "SearchPage": {
+    "title": "Búsqueda",
+    "results": "Resultados para “{query}”"
   },
   "HomeCategories": {
     "label": "Categorías",

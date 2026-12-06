@@ -1,4 +1,4 @@
-import { asc, desc, eq, inArray, InferSelectModel, sql } from 'drizzle-orm'
+import { asc, desc, eq, ilike, inArray, InferSelectModel, or, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { products, productImages } from '@/db/schema'
 
@@ -44,6 +44,24 @@ export async function findProductBySlug(slug: string): Promise<ProductRow | null
   const [row] = await db.select().from(products).where(eq(products.slug, slug)).limit(1)
 
   return row ?? null
+}
+
+export async function searchProducts({
+  query,
+  limit,
+}: {
+  query: string
+  limit: number
+}): Promise<ProductRow[]> {
+  const pattern = `%${query}%`
+  const where = or(ilike(products.name, pattern), ilike(products.category, pattern))
+
+  return db
+    .select()
+    .from(products)
+    .where(where)
+    .orderBy(desc(products.popular), desc(products.createdAt), desc(products.id))
+    .limit(limit)
 }
 
 export async function listProductCategories(): Promise<string[]> {

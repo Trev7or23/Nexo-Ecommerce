@@ -14,6 +14,11 @@ export default defineConfig({
   },
   plugins: [react()],
   test: {
+    server: {
+      deps: {
+        inline: ['next-intl'],
+      },
+    },
     projects: [
       {
         test: {

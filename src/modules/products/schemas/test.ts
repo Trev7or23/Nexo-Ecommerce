@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { getProductBySlugInputSchema, getProductsInputSchema } from '@modules/products/schemas'
+import {
+  getProductBySlugInputSchema,
+  getProductsInputSchema,
+  searchProductsInputSchema,
+} from '@modules/products/schemas'
 
 describe('getProductsInputSchema', () => {
   it('applies defaults for page and pageSize', () => {
@@ -42,5 +46,28 @@ describe('getProductBySlugInputSchema', () => {
 
   it('rejects an empty slug', () => {
     expect(() => getProductBySlugInputSchema.parse({ slug: '   ' })).toThrow()
+  })
+})
+
+describe('searchProductsInputSchema', () => {
+  it('applies the default limit', () => {
+    expect(searchProductsInputSchema.parse({ q: 'hoodie' }).limit).toBe(5)
+  })
+
+  it('trims the query', () => {
+    expect(searchProductsInputSchema.parse({ q: '  hoodie  ' }).q).toBe('hoodie')
+  })
+
+  it('rejects an empty query', () => {
+    expect(() => searchProductsInputSchema.parse({ q: '   ' })).toThrow()
+  })
+
+  it('accepts limit up to 10 and rejects above it', () => {
+    expect(searchProductsInputSchema.parse({ q: 'hoodie', limit: 10 }).limit).toBe(10)
+    expect(() => searchProductsInputSchema.parse({ q: 'hoodie', limit: 11 })).toThrow()
+  })
+
+  it('rejects limit below 1', () => {
+    expect(() => searchProductsInputSchema.parse({ q: 'hoodie', limit: 0 })).toThrow()
   })
 })

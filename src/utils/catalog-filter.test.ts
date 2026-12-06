@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ProductDto } from '@/modules/products/dtos'
-import { filterProducts } from '@utils/catalog-filter'
+import { filterProductsByCategory } from '@utils/catalog-filter'
 
 function product(
   overrides: Partial<ProductDto> & Pick<ProductDto, 'id' | 'name' | 'category'>
@@ -26,29 +26,18 @@ const products: ProductDto[] = [
   product({ id: 3, name: 'Galaxy S', category: 'Mobiles' }),
 ]
 
-describe('filterProducts', () => {
-  it('returns all products when query is empty and category is null', () => {
-    expect(filterProducts(products, { query: '', category: null })).toHaveLength(3)
+describe('filterProductsByCategory', () => {
+  it('returns all products when category is null', () => {
+    expect(filterProductsByCategory(products, null)).toHaveLength(3)
   })
 
   it('filters by category', () => {
-    const result = filterProducts(products, { query: '', category: 'Mobiles' })
+    const result = filterProductsByCategory(products, 'Mobiles')
     expect(result.map((item) => item.id)).toEqual([1, 3])
   })
 
-  it('matches name and category case-insensitively and trims the query', () => {
-    expect(
-      filterProducts(products, { query: '  habits ', category: null }).map((item) => item.id)
-    ).toEqual([2])
-    expect(
-      filterProducts(products, { query: 'MOBILES', category: null }).map((item) => item.id)
-    ).toEqual([1, 3])
-  })
-
-  it('combines query and category', () => {
-    expect(
-      filterProducts(products, { query: 'redmi', category: 'Mobiles' }).map((item) => item.id)
-    ).toEqual([1])
-    expect(filterProducts(products, { query: 'redmi', category: 'Books' })).toHaveLength(0)
+  it('returns empty when category matches nothing', () => {
+    expect(filterProductsByCategory(products, 'Books')).toHaveLength(1)
+    expect(filterProductsByCategory(products, 'Gadgets')).toHaveLength(0)
   })
 })

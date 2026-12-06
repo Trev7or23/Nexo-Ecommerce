@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import '@app/globals.css'
-import { NextIntlClientProvider } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { SiteFooter } from '@/components/shared/site-footer'
-import { SiteHeader } from '@/components/shared/site-header'
+import SiteFooter from '@/components/shared/footer'
+import SiteHeader from '@/components/shared/header'
 
 import * as rootParams from 'next/root-params'
-import { NavigationStoreProvider } from '@/providers/navigation-store-provider'
+import AppProvider from '@/providers/app-provider'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -16,7 +15,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'tu-ecommerce',
+  title: 'Nexo Ecommerce',
   description: 'Minimalist dark e-commerce platform',
 }
 
@@ -27,12 +26,11 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
   return (
     <html lang={lang} className={`h-full antialiased dark ${inter.variable}`}>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>
+        <AppProvider>
           <SiteHeader />
-          <NavigationStoreProvider>{children}</NavigationStoreProvider>
-
+          {children}
           <SiteFooter />
-        </NextIntlClientProvider>
+        </AppProvider>
       </body>
     </html>
   )
