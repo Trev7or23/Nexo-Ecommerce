@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowRight, Search, X } from 'lucide-react'
+import { ArrowRight, Loader2, Search, X } from 'lucide-react'
 import {
   InputGroup,
   InputGroupAddon,
@@ -34,6 +34,7 @@ export default function SearchBar({
   const listId = useId()
   const [query, setQuery] = useState(initialQuery)
   const [internalOpen, setInternalOpen] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const rootRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -106,6 +107,7 @@ export default function SearchBar({
     const trimmed = query.trim()
     if (trimmed === '') return
 
+    setIsSubmitting(true)
     close()
     router.push({ pathname: '/search', query: { q: trimmed } })
   }
@@ -141,6 +143,7 @@ export default function SearchBar({
   }
 
   const showEmpty = hasQuery && !isFetching && suggestions.length === 0
+  const isPending = isFetching || isSubmitting
 
   return (
     <>
@@ -195,10 +198,16 @@ export default function SearchBar({
             <InputGroupButton
               type="submit"
               aria-label={t('submit')}
+              aria-busy={isPending}
+              disabled={isSubmitting}
               onPointerDown={(event) => event.preventDefault()}
               className="px-md text-on-surface-muted hover:text-on-surface"
             >
-              <ArrowRight aria-hidden="true" className="size-[18px]" />
+              {isPending ? (
+                <Loader2 aria-hidden="true" className="size-[18px] animate-spin" />
+              ) : (
+                <ArrowRight aria-hidden="true" className="size-[18px]" />
+              )}
             </InputGroupButton>
           </InputGroup>
 

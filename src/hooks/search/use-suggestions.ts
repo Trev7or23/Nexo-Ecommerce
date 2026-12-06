@@ -15,7 +15,7 @@ interface UseSuggestionsResult {
 
 export function useSuggestions(query: string): UseSuggestionsResult {
   const [suggestions, setSuggestions] = useState<ProductDto[]>([])
-  const [isFetching, setIsFetching] = useState(false)
+  const [isFetching, setIsFetching] = useState(() => query.trim() !== '')
 
   useEffect(() => {
     const trimmed = query.trim()
