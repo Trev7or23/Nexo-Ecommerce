@@ -113,6 +113,10 @@ function SearchBar({
     resetActiveIndex()
   }
 
+  useEffect(() => {
+    setQuery(searchParams.get('q') ?? '')
+  }, [searchParams])
+
   function selectSuggestion(product: ProductDto) {
     setQuery(product.name)
     clearSuggestions()
@@ -131,8 +135,13 @@ function SearchBar({
     const trimmed = query.trim()
     if (trimmed === '' || trimmed === searchParams.get('q')) return
 
+    setIsSubmitting(true)
     close()
-    router.push({ pathname: '/search', query: { q: trimmed } })
+    try {
+      router.push({ pathname: '/search', query: { q: trimmed } })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
