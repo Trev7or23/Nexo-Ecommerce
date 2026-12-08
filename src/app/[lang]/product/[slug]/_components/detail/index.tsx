@@ -1,8 +1,8 @@
 import Container from '@/components/shared/ui/container'
-import ProductBreadcrumb from '@/components/product/breadcrumb'
-import ProductGallery from '@/components/product/gallery'
-import ProductInfo from '@/components/product/info'
-import RelatedProducts from '@/components/product/related-products'
+import ProductBreadcrumb from '../breadcrumb'
+import ProductGallery from '../gallery'
+import ProductInfo from '../info'
+import RelatedProducts from '../related-products'
 import type { ProductDto } from '@/modules/products/dtos'
 
 interface Props {

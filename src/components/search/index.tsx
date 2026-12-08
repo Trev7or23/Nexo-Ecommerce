@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowRight, Loader2, Search, X } from 'lucide-react'
 import {
@@ -15,6 +15,8 @@ import { useSuggestions } from '@/hooks/search/use-suggestions'
 import { useRouter } from '@/i18n/navigation'
 import SearchOverlay from '@components/search/search-overlay'
 import SuggestionsList, { optionId } from '@components/search/suggestions-list'
+import { cn } from 'cn'
+import { useSearchParams } from 'next/navigation'
 
 interface SearchBarProps {
   initialQuery?: string
@@ -23,7 +25,25 @@ interface SearchBarProps {
   autoFocus?: boolean
 }
 
-export default function SearchBar({
+export default function SearchBarWithSuspense({
+  initialQuery = '',
+  open,
+  onOpenChange,
+  autoFocus = false,
+}: SearchBarProps) {
+  return (
+    <Suspense fallback={<div style={{ height: '40px', width: '100%' }} />}>
+      <SearchBar
+        initialQuery={initialQuery}
+        open={open}
+        onOpenChange={onOpenChange}
+        autoFocus={autoFocus}
+      />
+    </Suspense>
+  )
+}
+
+function SearchBar({
   initialQuery = '',
   open: controlledOpen,
   onOpenChange,
@@ -38,6 +58,8 @@ export default function SearchBar({
   const rootRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const searchParams = useSearchParams()
+
   const isControlled = controlledOpen !== undefined
   const open = isControlled ? controlledOpen : internalOpen
 
@@ -50,6 +72,8 @@ export default function SearchBar({
     listVisible,
     optionCount: suggestions.length,
   })
+
+  console.log(isSubmitting)
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -105,9 +129,8 @@ export default function SearchBar({
     }
 
     const trimmed = query.trim()
-    if (trimmed === '') return
+    if (trimmed === '' || trimmed === searchParams.get('q')) return
 
-    setIsSubmitting(true)
     close()
     router.push({ pathname: '/search', query: { q: trimmed } })
   }
@@ -150,11 +173,11 @@ export default function SearchBar({
       {overlayVisible && <SearchOverlay onClose={close} />}
       <section
         aria-label={t('label')}
-        className={
-          isControlled
-            ? 'relative z-50 w-full md:max-w-xl'
-            : 'relative z-50 w-full md:mx-auto md:max-w-xl'
-        }
+        className={cn(
+          'relative w-full md:max-w-xl md:mx-auto',
+          isControlled && 'z-50',
+          open && 'z-50'
+        )}
       >
         <form role="search" onSubmit={handleSubmit} ref={rootRef} className="relative w-full">
           <InputGroup className="h-12 w-full rounded-[6px] border-outline-hover bg-surface-container ring-1 ring-focus-ring md:h-11">

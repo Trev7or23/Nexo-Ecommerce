@@ -1,8 +1,8 @@
 import { Suspense } from 'react'
 import Container from '@/components/shared/ui/container'
-import HomeContent from '@/components/home/content'
+import HomeContent from './_components/content'
 import SearchBar from '@/components/search'
-import CatalogSkeleton from '@/components/home/catalog/skeleton'
+import CatalogSkeleton from './_components/catalog/skeleton'
 
 export default function Home({ searchParams }: PageProps<'/[lang]'>) {
   return (

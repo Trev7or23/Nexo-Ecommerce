@@ -18,17 +18,6 @@ export async function getProductCategories(): Promise<string[]> {
   return listProductCategories()
 }
 
-export async function getProductBySlug(slug: string): Promise<ProductDto | null> {
-  const { slug: normalizedSlug } = getProductBySlugInputSchema.parse({ slug })
-  const row = await findProductBySlug(normalizedSlug)
-
-  if (!row) return null
-
-  const imagesByProductId = await listImagesByProductIds([row.id])
-
-  return toProductDto({ ...row, images: imagesByProductId.get(row.id) ?? [] })
-}
-
 export async function getProducts(input: GetProductsInput): Promise<PaginatedProductsDto> {
   const { page, pageSize, category } = getProductsInputSchema.parse(input)
 

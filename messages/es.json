@@ -18,11 +18,17 @@
     "suggestions": "Sugerencias de búsqueda",
     "products": "Productos",
     "noResults": "Sin resultados",
+    "emptyDescription": "Prueba con otra palabra clave o vuelve al catálogo completo.",
+    "backToHome": "Volver al inicio",
+    "discount": "-{percent}%",
+    "noImage": "Imagen no disponible",
     "open": "Abrir búsqueda"
   },
   "SearchPage": {
     "title": "Búsqueda",
-    "results": "Resultados para “{query}”"
+    "results": "Resultados para “{query}”",
+    "resultsLabel": "Lista de resultados de búsqueda",
+    "count": "{count, plural, one {# artículo} other {# artículos}}"
   },
   "HomeCategories": {
     "label": "Categorías",

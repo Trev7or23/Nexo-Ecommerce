@@ -18,11 +18,17 @@
     "suggestions": "Search suggestions",
     "products": "Products",
     "noResults": "No results",
+    "emptyDescription": "Try a different keyword or return to the full catalog.",
+    "backToHome": "Back to home",
+    "discount": "-{percent}%",
+    "noImage": "No image available",
     "open": "Open search"
   },
   "SearchPage": {
     "title": "Search",
-    "results": "Results for “{query}”"
+    "results": "Results for “{query}”",
+    "resultsLabel": "Search results list",
+    "count": "{count, plural, one {# item} other {# items}}"
   },
   "HomeCategories": {
     "label": "Categories",

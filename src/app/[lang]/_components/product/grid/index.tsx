@@ -1,5 +1,5 @@
 import type { ProductDto } from '@/modules/products/dtos'
-import ProductCard from '@components/home/product/card'
+import ProductCard from '../card'
 
 export default function ProductGrid({ products }: { products: ProductDto[] }) {
   return (

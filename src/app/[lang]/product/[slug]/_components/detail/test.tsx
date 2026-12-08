@@ -3,10 +3,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ProductDto } from '@/modules/products/dtos'
-import ProductBreadcrumb from '@/components/product/breadcrumb'
-import ProductGallery from '@/components/product/gallery'
-import ProductInfo from '@/components/product/info'
-import RelatedProducts from '@/components/product/related-products'
+import ProductBreadcrumb from '../breadcrumb'
+import ProductGallery from '../gallery'
+import ProductInfo from '../info'
+import RelatedProducts from '../related-products'
 
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) => {

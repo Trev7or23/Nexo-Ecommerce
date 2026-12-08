@@ -1,5 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton'
-import ProductGridSkeleton from '@components/home/product/grid/skeleton'
+import ProductGridSkeleton from '../product/grid/skeleton'
 
 export default function CatalogSkeleton() {
   return (

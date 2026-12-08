@@ -1,11 +1,18 @@
 import { notFound } from 'next/navigation'
-import { getProductBySlug, getProducts } from '@modules/products/actions'
-import ProductDetail from '@/components/product/detail'
+import { getProducts } from '@modules/products/actions'
+import ProductDetail from './_components/detail'
+import { getAllProductSlugs, getProductBySlug } from '@/modules/products/queries'
 
 export const instant = false
 
 interface ProductPageProps {
   params: Promise<{ lang: string; slug: string }>
+}
+
+export async function generateStaticParams() {
+  const slugs = await getAllProductSlugs()
+
+  return slugs.map((slug) => ({ slug }))
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {

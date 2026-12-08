@@ -46,6 +46,12 @@ export async function findProductBySlug(slug: string): Promise<ProductRow | null
   return row ?? null
 }
 
+export async function findAllSlugs() {
+  const rows = await db.select({ slug: products.slug }).from(products)
+
+  return rows.map((r) => r.slug)
+}
+
 export async function searchProducts({
   query,
   limit,

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { useTransition } from 'react'
 import Button from './Button'
+import { useSearchParams } from 'next/navigation'
 
 interface Props {
   label?: string
@@ -15,14 +16,17 @@ interface Props {
 export default function LanguageSwitcher({ label, className }: Props) {
   const locale = useLocale()
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const router = useRouter()
   const t = useTranslations('LanguageSwitcher')
 
   const [isPending, startTransition] = useTransition()
 
   const handleChange = (value: string) => {
+    const query = searchParams.toString()
+    const href = query ? `${pathname}?${query}` : pathname
     startTransition(() => {
-      router.replace(pathname, { locale: value })
+      router.replace(href, { locale: value })
     })
   }
 

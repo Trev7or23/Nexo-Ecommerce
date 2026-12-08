@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation'
 import Container from '@/components/shared/ui/container'
 import LanguageSwitcher from '@components/shared/language-switcher'
 import HeaderSearch from '@components/search/header-search'
+import { Suspense } from 'react'
 
 export default function Header() {
   const t = useTranslations('SiteHeader')
@@ -18,7 +19,9 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-sm">
           <HeaderSearch />
-          <LanguageSwitcher label={t('languageLabel')} />
+          <Suspense fallback={<div className="w-8 h-8" />}>
+            <LanguageSwitcher label={t('languageLabel')} />
+          </Suspense>
         </div>
       </Container>
     </header>

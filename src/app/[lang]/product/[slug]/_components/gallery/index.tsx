@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from 'cn'
 import type { ProductImageDto } from '@/modules/products/dtos'
-import ProductImage from '@/components/product/image'
+import ProductImage from '../image'
 
 interface Props {
   images: ProductImageDto[]

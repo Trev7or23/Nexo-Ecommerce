@@ -15,7 +15,7 @@ import {
   listProductCategories,
   listProducts,
 } from '@modules/products/repos'
-import { getProductBySlug, getProductCategories, getProducts } from '.'
+import { getProductCategories, getProducts } from '.'
 
 type ProductRow = InferSelectModel<typeof products>
 type ProductImageRow = InferSelectModel<typeof productImages>
@@ -52,38 +52,6 @@ describe('getProductCategories', () => {
     listCategoriesMock.mockResolvedValue(['Books', 'Mobiles'])
 
     await expect(getProductCategories()).resolves.toEqual(['Books', 'Mobiles'])
-  })
-})
-
-describe('getProductBySlug', () => {
-  it('returns the mapped product with its images', async () => {
-    findProductBySlugMock.mockResolvedValue(productRow({ id: 7, slug: 'aurora-hoodie' }))
-    listImagesMock.mockResolvedValue(
-      new Map<number, ProductImageRow[]>([
-        [7, [{ id: 70, productId: 7, url: 'https://cdn.test/a.png' }]],
-      ])
-    )
-
-    const result = await getProductBySlug('  aurora-hoodie  ')
-
-    expect(findProductBySlugMock).toHaveBeenCalledWith('aurora-hoodie')
-    expect(result).toMatchObject({
-      id: 7,
-      slug: 'aurora-hoodie',
-      images: [{ id: 70, url: 'https://cdn.test/a.png' }],
-    })
-  })
-
-  it('returns null when the product does not exist', async () => {
-    findProductBySlugMock.mockResolvedValue(null)
-
-    await expect(getProductBySlug('missing-product')).resolves.toBeNull()
-    expect(listImagesMock).not.toHaveBeenCalled()
-  })
-
-  it('rejects an empty slug without hitting the repository', async () => {
-    await expect(getProductBySlug('   ')).rejects.toThrow()
-    expect(findProductBySlugMock).not.toHaveBeenCalled()
   })
 })
 

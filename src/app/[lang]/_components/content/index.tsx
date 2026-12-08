@@ -1,5 +1,5 @@
 import { getProductCategories, getProducts } from '@/modules/products/actions'
-import HomeCatalog from '@components/home/catalog'
+import HomeCatalog from '../catalog'
 import { PAGE_SIZE, mergeProducts, parseCategoryParam, resolvePage } from '@utils/pagination'
 
 interface HomeContentProps {

@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import { Card } from '@/components/ui/card'
 import { Link } from '@/i18n/navigation'
 import type { ProductDto } from '@/modules/products/dtos'
-import ProductImage from '@/components/product/image'
+import ProductImage from '../image'
 import { formatPrice, getDiscountedPrice } from '@utils/price'
 
 interface Props {
